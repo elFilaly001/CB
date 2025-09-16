@@ -1,3 +1,4 @@
+"use client";
 import React from "react";
 import Image from "next/image";
 import { Home, Car, Maximize2 } from "lucide-react";
@@ -63,30 +64,63 @@ const Section02 = () => {
     }
   };
 
+  const containerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.3,
+      },
+    },
+  };
+  const itemVariants = {
+    hidden: { opacity: 0, y: -20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+  };
+  const apartmentVariants = {
+    hidden: { opacity: 0, scale: 0.8 },
+    visible: { opacity: 1, scale: 1, transition: { duration: 0.8 } },
+  };
+
   return (
     <section className="py-20 bg-gray-50" style={{ backgroundColor: "#d5d5d5" }}>
       <div className="container mx-auto px-5">
         <div className="text-center mb-16">
           
 
-          <h2 className={`text-2xl lg:text-5xl font-bold  mb-6 text-gray-900 ${fontTitle.className}`}>
+          <motion.h2
+            className={`text-2xl lg:text-5xl font-bold  mb-6 text-gray-900 ${fontTitle.className}`}
+            initial={{ opacity: 0, y: -20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
             Un confort infiniment  durable 
-          </h2>
+          </motion.h2>
 
-          <p className="max-w-2xl mx-auto">
+          <motion.p
+            className="max-w-2xl mx-auto"
+            initial={{ opacity: 0, y: -20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+          >
             D’un style épuré et d’une esthétique intégrant tous les codes de la
             sobriété intemporelle du luxe, nos intérieurs à dominance thématique
             neutre et matériaux bruts vous permettront de laisser libre cours à
             vos inspirations de décoration d’intérieur. Une sublime page vierge
             pensée pour devenir votre tableau de maître.
-          </p>
+          </motion.p>
         </div>
 
-        <div className="space-y-16">
+        <motion.div
+          className="space-y-16"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+        >
           {apartments.map((apartment, index) => (
-            <div
+            <motion.div
               key={index}
               className="relative w-full h-[400px] md:h-[600px] rounded-2xl overflow-hidden shadow-2xl"
+              variants={apartmentVariants}
             >
               <Image
                 src={apartment.image}
@@ -124,9 +158,9 @@ const Section02 = () => {
                   </span>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

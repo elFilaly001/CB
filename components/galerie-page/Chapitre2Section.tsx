@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import fontTitle from '@/lib/font';
+import { motion } from 'framer-motion';
 
 const chapitre2Images = [
   '/Galeriee/Chapitre 02/E01.jpg',
@@ -66,6 +67,11 @@ const Chapitre2Section = () => {
     setCurrentSlide(index);
     setAutoSlideEnabled(false); // Stop auto-slide when user manually navigates
     setShowArrows(true); // Show arrows when dots are clicked
+  };
+
+  const textVariants = {
+    hidden: { opacity: 0, x: 20 },
+    visible: { opacity: 1, x: 0, transition: { duration: 0.8 } },
   };
 
   return (
@@ -303,12 +309,23 @@ const Chapitre2Section = () => {
       
       <div className="container mx-auto">
         <div className="flex flex-col items-center justify-center min-h-[30vh]">
-            <h2 className={`text-xl md:text-2xl font-bold text-main-black mb-4 text-center lg:text-center ${fontTitle.className}`}>
+            <motion.h2
+              className={`text-xl md:text-2xl font-bold text-main-black mb-4 text-center lg:text-center ${fontTitle.className}`}
+              initial="hidden"
+              whileInView="visible"
+              variants={textVariants}
+            >
             Clé Blanche entame son Chapitre II
-            </h2>
-            <p className="text-base md:text-lg text-gray-700 text-center max-w-4xl">
+            </motion.h2>
+            <motion.p
+              className="text-base md:text-lg text-gray-700 text-center max-w-4xl"
+              initial="hidden"
+              whileInView="visible"
+              variants={textVariants}
+              transition={{ delay: 0.3 }}
+            >
             des espaces revisités, où chaque détail contribue à réécrire l&apos;art de vivre contemporain
-            </p>
+            </motion.p>
         </div>
         
         <div className="slider-container-chap2 w-[80%] mx-auto scroll-reveal-slider-chap2">

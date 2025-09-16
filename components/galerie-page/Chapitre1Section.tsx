@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 // import Image from 'next/image';
 import fontTitle from "@/lib/font";
+import { motion } from 'framer-motion';
 
 const Chapitre1Section = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -18,6 +19,11 @@ const Chapitre1Section = () => {
 
   const handleCloseModal = () => {
     setIsModalOpen(false);
+  };
+
+  const textVariants = {
+    hidden: { opacity: 0, scale: 0.9 },
+    visible: { opacity: 1, scale: 1, transition: { duration: 0.8 } },
   };
 
   return (
@@ -184,9 +190,14 @@ const Chapitre1Section = () => {
       {/* Text section with container */}
       <div className="container mx-auto px-5 mb-12">
         <div className="flex flex-col items-center justify-center min-h-[30vh]">
-          <p className={`text-xl md:text-3xl lg:text-4xl text-gray-700 max-w-4xl text-center ${fontTitle.className}`}>
+          <motion.p
+            className={`text-xl md:text-3xl lg:text-4xl text-gray-700 max-w-4xl text-center ${fontTitle.className}`}
+            initial="hidden"
+            whileInView="visible"
+            variants={textVariants}
+          >
             Clé Blanche a ouvert son histoire avec une première phase livrée, symbole de rigueur, d&apos;excellence et de raffinement
-          </p>
+          </motion.p>
         </div>
       </div>
       

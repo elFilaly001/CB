@@ -3,6 +3,7 @@ import fontTitle from "@/lib/font";
 import { Download } from "lucide-react";
 import React, { useState } from "react";
 import BrochureModal from "./BrochureModal";
+import { motion } from 'framer-motion';
 
 const BannerCta = () => {
   const [modalOpen, setModalOpen] = useState(false);
@@ -14,12 +15,22 @@ const BannerCta = () => {
       <div className="py-12 w-full h-full  bg-[#0000008c] transition-opacity duration-700">
         <div className="container mx-auto text-white px-5">
           <div className="flex flex-col gap-3 items-center text-center my-12 ">
-            <h2 className="text-lg mt-6">
+            <motion.h2
+              className="text-lg mt-6"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+            >
               Une nouvelle page s’écrit…
-            </h2>
-            <p className={`text-5xl font-semibold text-second ${fontTitle.className}`}>
+            </motion.h2>
+            <motion.p
+              className={`text-5xl font-semibold text-second ${fontTitle.className}`}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+            >
               Deuxième et dernière phase, une opportunité unique !
-            </p>
+            </motion.p>
             <button
               className="flex items-center justify-center gap-2 px-6 py-2 rounded-md border-main border font-bold bg-main hover:bg-transparent hover:text-white group duration-300 ease-in-out transition-all"
               onClick={() => setModalOpen(true)}

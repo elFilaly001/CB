@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import fontTitle from '@/lib/font';
+import { motion } from 'framer-motion';
 
 const temoinImages = [
   '/Galeriee/Appartement-temoin/IMG_7910-1.jpg',
@@ -84,6 +85,11 @@ const TemoinSection = () => {
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isModalOpen, nextModalImage, prevModalImage, closeModal]);
+
+  const textVariants = {
+    hidden: { opacity: 0, x: -20 },
+    visible: { opacity: 1, x: 0, transition: { duration: 0.8 } },
+  };
 
   // Auto-slide functionality
   useEffect(() => {
@@ -331,12 +337,23 @@ const TemoinSection = () => {
       
       <div className="container mx-auto px-5">
         <div className="flex flex-col items-center justify-center min-h-[30vh]">
-            <h2 className={`text-2xl md:text-4xl font-bold text-main-black mb-4 drop-shadow-lg text-center lg:text-center ${fontTitle.className}`}>
+            <motion.h2
+              className={`text-2xl md:text-4xl font-bold text-main-black mb-4 drop-shadow-lg text-center lg:text-center ${fontTitle.className}`}
+              initial="hidden"
+              whileInView="visible"
+              variants={textVariants}
+            >
             Notre appartement témoin
-            </h2>
-            <p className="text-base md:text-lg text-gray-700 max-w-2xl text-center lg:text-center mb-6 drop-shadow">
+            </motion.h2>
+            <motion.p
+              className="text-base md:text-lg text-gray-700 max-w-2xl text-center lg:text-center mb-6 drop-shadow"
+              initial="hidden"
+              whileInView="visible"
+              variants={textVariants}
+              transition={{ delay: 0.3 }}
+            >
             Clé Blanche vous ouvre les portes de son appartement témoin. Un espace aménagé avec soin pour vous permettre de visualiser votre futur quotidien, de ressentir l&apos;harmonie des volumes, la qualité des finitions et la chaleur des intérieurs.
-            </p>
+            </motion.p>
         </div>
         
         <div className="slider-container-temoin w-[80%] mx-auto scroll-reveal-slider-temoin">
